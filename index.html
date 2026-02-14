@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Andi Widyawati 💕</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Amplop */
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    background: #ff85a2;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff5c8a;
+    clip-path: polygon(0 0, 50% 50%, 100% 0);
+    transition: 1s;
+    transform-origin: top;
+}
+
+.letter {
+    position: absolute;
+    width: 280px;
+    height: 180px;
+    background: white;
+    top: 20px;
+    left: 20px;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    opacity: 0;
+    transition: 1s;
+    overflow-y: auto;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    opacity: 1;
+    transform: translateY(-100px);
+}
+
+/* Text */
+h2 {
+    color: #ff4d88;
+}
+
+p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Musik Romantis -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="envelope" onclick="openLetter(this)">
+    <div class="flap"></div>
+    <div class="letter">
+        <h2>Happy Valentine 💕</h2>
+        <h3>Andi Widyawati</h3>
+        <p>
+            Untuk kamu yang selalu membuat hariku berwarna... 🌸<br><br>
+            Terima kasih sudah hadir dalam hidupku.  
+            Kamu adalah senyum di setiap pagiku,  
+            ketenangan di setiap lelahku,  
+            dan alasan aku percaya pada cinta sejati. 💗<br><br>
+            Aku mungkin tidak sempurna,  
+            tapi cintaku padamu selalu tulus dan bertumbuh.  
+            Hari ini, besok, dan selamanya — aku memilihmu. 🥰<br><br>
+            I Love You 💖
+        </p>
+    </div>
+</div>
+
+<script>
+function openLetter(element) {
+    element.classList.toggle("open");
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = ["💖","💕","💗","🌸","🧸"][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
